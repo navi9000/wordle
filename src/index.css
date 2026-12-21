@@ -6,11 +6,34 @@
   font-family: Arial, sans-serif;
 }
 
+:root {
+  --blue-200: #cddef9;
+  --blue-700: #071a33;
+  --grey-100: #f8fafc;
+  --green-200: #a8ffa8;
+  --green-400: #80b79b;
+  --green-800: #2a4b3b;
+  --red-200: #f99a9a;
+  --orange-300: #f2b880;
+}
+
+:root {
+  --main-bg: var(--blue-700);
+  --snow: var(--grey-100);
+  --primary-light: var(--blue-200);
+  --primary: var(--blue-700);
+  --primary-light: var(--blue-200);
+  --success-light: var(--green-200);
+  --success: var(--green-400);
+  --warning: var(--orange-300);
+  --error-light: var(--red-200);
+}
+
 body {
   min-height: 100vh;
   overflow-x: hidden;
-  background-color: #071a33;
-  color: #f8fafc;
+  background-color: var(--main-bg);
+  color: var(--snow);
 }
 
 body::before {

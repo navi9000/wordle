@@ -1,21 +1,21 @@
 .tile {
   height: 3rem;
   width: 3rem;
-  border: 1px solid grey;
+  border: 1px solid var(--primary-light);
   display: flex;
   font-size: 1.5rem;
   font-weight: 700;
-  color: black;
+  color: var(--primary-light);
   justify-content: center;
   align-items: center;
 }
 
 .tile_misplaced {
-  background: darkorange;
-  color: white;
+  background: var(--warning);
+  color: var(--primary);
 }
 
 .tile_correct {
-  background: green;
-  color: white;
+  background: var(--success);
+  color: var(--primary);
 }

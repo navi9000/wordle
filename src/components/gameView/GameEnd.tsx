@@ -5,7 +5,13 @@ const GameEnd = () => {
   const { restart, gameResult, isSuccess } = useGameEnd()
   return (
     <div>
-      <h1 style={{ color: isSuccess ? "#A8FFA8" : "#F99A9A" }}>{gameResult}</h1>
+      <h1
+        style={{
+          color: isSuccess ? "var(--success-light)" : "var(--error-light)",
+        }}
+      >
+        {gameResult}
+      </h1>
       <ControlButton onClick={restart}>Back to the main screen</ControlButton>
     </div>
   )
