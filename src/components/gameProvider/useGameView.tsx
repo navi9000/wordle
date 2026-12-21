@@ -2,15 +2,15 @@ import { useMemo } from "react"
 import useGame from "./useGame"
 
 export default function useGameView() {
-  const [snapshot] = useGame()
+  const [{ hasTag }] = useGame()
 
   const result = useMemo(
     () => ({
-      isGameStart: snapshot.hasTag("idle"),
-      isInGame: snapshot.hasTag("ingame"),
-      isGameEnd: snapshot.hasTag("success") || snapshot.hasTag("failure"),
+      isGameStart: hasTag("idle"),
+      isInGame: hasTag("ingame"),
+      isGameEnd: hasTag("success") || hasTag("failure"),
     }),
-    [snapshot.tags]
+    [hasTag],
   )
 
   return result

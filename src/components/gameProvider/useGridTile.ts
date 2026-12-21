@@ -15,7 +15,7 @@ export default function useGridTile({ row, column }: Props) {
     } catch {
       return null
     }
-  }, [snapshot.context.lines])
+  }, [snapshot.context.lines, row, column])
 
   const result = useMemo(
     () => ({
@@ -25,7 +25,7 @@ export default function useGridTile({ row, column }: Props) {
           : undefined,
       letter: line?.value,
     }),
-    [line]
+    [line],
   )
 
   return result

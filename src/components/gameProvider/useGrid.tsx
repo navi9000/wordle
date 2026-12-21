@@ -2,13 +2,13 @@ import { useMemo } from "react"
 import useGame from "./useGame"
 
 export default function useGrid() {
-  const [snapshot] = useGame()
+  const [{ context }] = useGame()
 
   const result = useMemo(
     () => ({
-      rowLength: snapshot.context.word.length,
+      rowLength: context.word.length,
     }),
-    [snapshot.context.word]
+    [context.word],
   )
 
   return result

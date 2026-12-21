@@ -4,7 +4,7 @@ import Row from "./Row"
 import styles from "./Grid.module.css"
 import useGrid from "../gameProvider/useGrid"
 
-const Grid: FC<{}> = () => {
+const Grid: FC = () => {
   const { rowLength } = useGrid()
 
   const result = useMemo(
@@ -17,7 +17,7 @@ const Grid: FC<{}> = () => {
           ))}
       </div>
     ),
-    [rowLength]
+    [rowLength],
   )
 
   return result
