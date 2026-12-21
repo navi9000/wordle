@@ -1,9 +1,10 @@
 import useGameStart from "../gameProvider/useGameStart"
+import ControlButton from "./ControlButton"
 
 const GameStart = () => {
   const { start } = useGameStart()
 
-  return <button onClick={start}>Start Game</button>
+  return <ControlButton onClick={start}>Start Game</ControlButton>
 }
 
 export default GameStart

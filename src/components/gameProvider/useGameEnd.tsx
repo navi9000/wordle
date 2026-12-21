@@ -2,7 +2,7 @@ import { useMemo } from "react"
 import useGame from "./useGame"
 
 export default function useGameEnd() {
-  const [{ context }, send] = useGame()
+  const [context, send] = useGame()
 
   const result = useMemo(
     () => ({
@@ -12,6 +12,7 @@ export default function useGameEnd() {
         : context.hasTag("failure")
           ? "You lost"
           : "",
+      isSuccess: context.hasTag("success"),
     }),
     [context, send],
   )
