@@ -5,7 +5,7 @@ import words from "./words.json"
 
 function assertEvent<TEvent extends EventObject, Type extends TEvent["type"]>(
   ev: TEvent,
-  type: Type
+  type: Type,
 ): asserts ev is Extract<TEvent, { type: Type }> {
   if (ev.type !== type) {
     throw new Error("Unexpected event type")
@@ -22,7 +22,7 @@ const getInitialContext = () => ({
 })
 
 const getRandomWord = () => {
-  const index = Math.floor(Math.random() * 1000)
+  const index = Math.floor(Math.random() * 2309)
   const selectedWord = words.list[index]
   if (selectedWord) {
     return selectedWord
@@ -165,7 +165,7 @@ export const gameMachine = createMachine(
             ) {
               newContext.isWon = true
             }
-          }
+          },
         )
         return newContext
       }),
@@ -190,5 +190,5 @@ export const gameMachine = createMachine(
       isValidEntry: ({ context: { lines, activeLineIndex, word } }) =>
         lines[activeLineIndex].length === word.length,
     },
-  }
+  },
 )

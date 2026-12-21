@@ -2,18 +2,18 @@ import { useMemo } from "react"
 import useGame from "./useGame"
 
 export default function useGameEnd() {
-  const [{ hasTag }, send] = useGame()
+  const [{ context }, send] = useGame()
 
   const result = useMemo(
     () => ({
       restart: () => send({ type: "RESTART" }),
-      gameResult: hasTag("success")
+      gameResult: context.hasTag("success")
         ? "You won"
-        : hasTag("failure")
+        : context.hasTag("failure")
           ? "You lost"
           : "",
     }),
-    [hasTag, send],
+    [context, send],
   )
 
   return result
