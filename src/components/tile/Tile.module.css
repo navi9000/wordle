@@ -1,4 +1,6 @@
 .tile {
+  --tile-result-background: transparent;
+  --tile-result-color: var(--primary-light);
   height: 3rem;
   width: 3rem;
   border: 1px solid var(--primary-light);
@@ -15,7 +17,6 @@
   --tile-result-color: var(--primary);
   background-color: var(--tile-result-background);
   color: var(--tile-result-color);
-  animation: tileFlip 500ms ease-in-out both;
 }
 
 .tile_correct {
@@ -23,6 +24,9 @@
   --tile-result-color: var(--primary);
   background-color: var(--tile-result-background);
   color: var(--tile-result-color);
+}
+
+.tile_flipping {
   animation: tileFlip 500ms ease-in-out both;
 }
 
@@ -47,8 +51,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tile_misplaced,
-  .tile_correct {
-    animation: none;
+  .tile_flipping {
+    animation-duration: 1ms;
+    animation-delay: 0ms !important;
   }
 }

@@ -24,9 +24,13 @@ export default function useGridTile({ row, column }: Props) {
           ? line.type
           : undefined,
       letter: line?.value,
-      sendComplete: () => send({ type: "TILE_ANIMATION_COMPLETE", column }),
+      isFlipping:
+        snapshot.matches("ingame.revealing") &&
+        row === snapshot.context.activeLineIndex,
+      sendComplete: () =>
+        send({ type: "TILE_ANIMATION_COMPLETE", column }),
     }),
-    [line],
+    [column, line, row, send, snapshot],
   )
 
   return result
