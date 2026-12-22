@@ -7,7 +7,7 @@ type Props = {
 }
 
 export default function useGridTile({ row, column }: Props) {
-  const [snapshot] = useGame()
+  const [snapshot, send] = useGame()
 
   const line = useMemo(() => {
     try {
@@ -24,6 +24,7 @@ export default function useGridTile({ row, column }: Props) {
           ? line.type
           : undefined,
       letter: line?.value,
+      sendComplete: () => send({ type: "TILE_ANIMATION_COMPLETE", column }),
     }),
     [line],
   )

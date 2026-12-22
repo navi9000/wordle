@@ -11,11 +11,44 @@
 }
 
 .tile_misplaced {
-  background: var(--warning);
-  color: var(--primary);
+  --tile-result-background: var(--warning);
+  --tile-result-color: var(--primary);
+  background-color: var(--tile-result-background);
+  color: var(--tile-result-color);
+  animation: tileFlip 500ms ease-in-out both;
 }
 
 .tile_correct {
-  background: var(--success);
-  color: var(--primary);
+  --tile-result-background: var(--success);
+  --tile-result-color: var(--primary);
+  background-color: var(--tile-result-background);
+  color: var(--tile-result-color);
+  animation: tileFlip 500ms ease-in-out both;
+}
+
+@keyframes tileFlip {
+  0% {
+    transform: perspective(400px) rotateX(0);
+    background-color: transparent;
+    color: var(--primary-light);
+  }
+
+  50% {
+    transform: perspective(400px) rotateX(90deg);
+    background-color: var(--tile-result-background);
+    color: var(--tile-result-color);
+  }
+
+  100% {
+    transform: perspective(400px) rotateX(0);
+    background-color: var(--tile-result-background);
+    color: var(--tile-result-color);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile_misplaced,
+  .tile_correct {
+    animation: none;
+  }
 }
