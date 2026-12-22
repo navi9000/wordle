@@ -10,11 +10,9 @@ type Props = {
 const Row: FC<Props> = ({ length = 5, row }) => {
   return (
     <div className={styles.row}>
-      {Array(length)
-        .fill(1)
-        .map((_, index) => (
-          <Tile key={index} row={row} column={index} />
-        ))}
+      {Array.from({ length }, (_, index) => (
+        <Tile key={index} row={row} column={index} />
+      ))}
     </div>
   )
 }

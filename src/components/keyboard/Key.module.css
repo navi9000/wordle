@@ -15,6 +15,23 @@
   overflow: hidden;
 }
 
+.key:hover {
+  transform: scale(1.05);
+}
+
+.key:active {
+  animation: press 0.5s ease forwards;
+}
+
+@keyframes press {
+  from {
+    transform: scale(1.05);
+  }
+  to {
+    transform: scale(0.92);
+  }
+}
+
 .key_disabled {
   pointer-events: none;
   opacity: 0.7;

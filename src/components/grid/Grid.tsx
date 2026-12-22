@@ -10,11 +10,9 @@ const Grid: FC = () => {
   const result = useMemo(
     () => (
       <div className={styles.grid}>
-        {Array(MAX_STEPS)
-          .fill(1)
-          .map((_, index) => (
-            <Row key={index} row={index} length={rowLength} />
-          ))}
+        {Array.from({ length: MAX_STEPS }, (_, index) => (
+          <Row key={index} row={index} length={rowLength} />
+        ))}
       </div>
     ),
     [rowLength],
