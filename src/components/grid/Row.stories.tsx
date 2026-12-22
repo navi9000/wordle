@@ -1,3 +1,4 @@
+import { GameProvider } from "../gameProvider/GameProvider"
 import Row from "./Row"
 import type { Meta, StoryObj } from "@storybook/react"
 
@@ -8,6 +9,13 @@ const RowStory = {
   args: {
     length: 5,
   },
+  decorators: [
+    (Story) => (
+      <GameProvider>
+        <Story />
+      </GameProvider>
+    ),
+  ],
 } satisfies Meta<typeof Row>
 
 export default RowStory

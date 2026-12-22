@@ -1,39 +1,15 @@
-import { FC } from "react"
-import { LetterValue } from "../../types"
-import { AiOutlineEnter } from "react-icons/ai"
-import { MdOutlineKeyboardBackspace } from "react-icons/md"
+import { FC, ReactNode } from "react"
+import { KeyboardKeyProps } from "../../types"
 import cn from "classnames"
 import styles from "./Key.module.css"
-import useGame from "../gameProvider/useGame"
+import useKeyboardKey from "../gameProvider/useKeyboardKey"
 
-interface LetterProps {
-  letter: LetterValue
-  type?: "letter"
-  disabled?: boolean
-}
-
-interface CommandProps {
-  type: "enter" | "backspace"
-  letter?: never
-}
-
-type Props = LetterProps | CommandProps
-
-export const Key: FC<Props & { callback?: () => void }> = (props) => {
-  const Component = (() => {
-    switch (props.type) {
-      case "letter":
-      case undefined:
-        return <span>{props.letter}</span>
-      case "enter":
-        return <AiOutlineEnter size="1rem" />
-      case "backspace":
-        return <MdOutlineKeyboardBackspace />
-      default:
-        const _exhaustiveCheck: never = props
-        console.warn({ _exhaustiveCheck })
-    }
-  })()
+export const Key: FC<{
+  callback?: () => void
+  type: KeyboardKeyProps["type"]
+  disabled: boolean
+  children: ReactNode
+}> = (props) => {
   return (
     <div
       className={cn(styles.key, {
@@ -42,30 +18,19 @@ export const Key: FC<Props & { callback?: () => void }> = (props) => {
       })}
       onClick={props.callback}
     >
-      {Component}
+      {props.children}
     </div>
   )
 }
 
-const KeyWithContext: FC<Props> = (props) => {
-  const [{ context }, send] = useGame()
+const KeyWithContext: FC<KeyboardKeyProps> = (props) => {
+  const { callback, disabled, View } = useKeyboardKey(props)
 
-  const newProps = (() => {
-    const result = { ...props } as any
-    if ("letter" in props) {
-      result.callback = () => send({ type: "ADD_LETTER", value: props.letter })
-      result.disabled = context.missedLetters.includes(props.letter)
-    }
-    if (props.type === "enter") {
-      result.callback = () => send({ type: "SUBMIT" })
-    }
-    if (props.type === "backspace") {
-      result.callback = () => send({ type: "REMOVE_LETTER" })
-    }
-    return result
-  })()
-
-  return <Key {...newProps} />
+  return (
+    <Key callback={callback} disabled={disabled} type={props.type}>
+      <View />
+    </Key>
+  )
 }
 
 export default KeyWithContext

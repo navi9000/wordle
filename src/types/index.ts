@@ -35,3 +35,17 @@ export type Letter = {
   value: LetterValue
   type: LetterType
 }
+
+export interface LetterProps {
+  letter: LetterValue
+  type?: "letter"
+  disabled?: boolean
+}
+
+export interface CommandProps {
+  type: "enter" | "backspace"
+  letter?: never
+  disabled?: never
+}
+
+export type KeyboardKeyProps = LetterProps | CommandProps

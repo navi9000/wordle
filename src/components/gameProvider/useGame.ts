@@ -1,5 +1,5 @@
 import { useContext } from "react"
-import { MachineContext } from "./GameProvider"
+import { MachineContext } from "./MachineContext"
 
 export default function useGame() {
   const context = useContext(MachineContext)

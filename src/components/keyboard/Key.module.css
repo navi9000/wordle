@@ -1,19 +1,35 @@
 .key {
-  font-family: Arial, sans-serif;
   font-weight: 700;
   border-radius: 5px;
   width: max-content;
-  height: 2rem;
-  padding-left: 0.5rem;
-  padding-right: 0.5rem;
-  background: #333333;
+  height: 2.5rem;
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
+  background-color: var(--primary-light);
   display: flex;
   justify-content: center;
   align-items: center;
-  color: white;
+  color: var(--primary);
   cursor: pointer;
   line-height: 100%;
   overflow: hidden;
+}
+
+.key:hover {
+  transform: scale(1.05);
+}
+
+.key:active {
+  animation: press 0.5s ease forwards;
+}
+
+@keyframes press {
+  from {
+    transform: scale(1.05);
+  }
+  to {
+    transform: scale(0.92);
+  }
 }
 
 .key_disabled {
@@ -23,13 +39,14 @@
 
 .key_enter,
 .key_backspace {
-  padding-left: 1rem;
-  padding-right: 1rem;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
 }
 
 .key svg,
 .key span {
-  font-size: 1rem;
+  font-size: 1.25rem;
   margin: 0;
   line-height: 100%;
+  text-box: trim-both cap alphabetic;
 }

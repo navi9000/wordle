@@ -1,10 +1,13 @@
-import { FC, PropsWithChildren, useMemo } from "react"
+import { FC, PropsWithChildren } from "react"
 import cn from "classnames"
 import styles from "./Tile.module.css"
 import useGridTile from "../gameProvider/useGridTile"
 
 type Props = {
   variant?: "default" | "misplaced" | "correct"
+  flipDelay?: number
+  isFlipping?: boolean
+  onFlipComplete?: () => void
 }
 
 type ContextProps = {
@@ -14,12 +17,22 @@ type ContextProps = {
 
 export const Tile: FC<PropsWithChildren<Props>> = ({
   variant = "default",
+  flipDelay = 0,
+  isFlipping = false,
+  onFlipComplete,
   children,
 }) => {
   return (
     <div
+      style={{ animationDelay: `${flipDelay}ms` }}
+      onAnimationEnd={(event) => {
+        if (isFlipping && event.target === event.currentTarget) {
+          onFlipComplete?.()
+        }
+      }}
       className={cn(styles.tile, {
         [styles[`tile_${variant}`]]: variant,
+        [styles.tile_flipping]: isFlipping,
       })}
     >
       {children}
@@ -28,13 +41,21 @@ export const Tile: FC<PropsWithChildren<Props>> = ({
 }
 
 const TileWithContext: FC<ContextProps> = ({ row, column }) => {
-  const { variant, letter } = useGridTile({ row, column })
+  const { variant, letter, isFlipping, sendComplete } = useGridTile({
+    row,
+    column,
+  })
 
-  const result = useMemo(() => {
-    return <Tile variant={variant}>{letter}</Tile>
-  }, [variant, letter])
-
-  return result
+  return (
+    <Tile
+      variant={variant}
+      flipDelay={column * 150}
+      isFlipping={isFlipping}
+      onFlipComplete={sendComplete}
+    >
+      {letter}
+    </Tile>
+  )
 }
 
 export default TileWithContext

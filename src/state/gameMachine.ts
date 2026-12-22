@@ -5,7 +5,7 @@ import words from "./words.json"
 
 function assertEvent<TEvent extends EventObject, Type extends TEvent["type"]>(
   ev: TEvent,
-  type: Type
+  type: Type,
 ): asserts ev is Extract<TEvent, { type: Type }> {
   if (ev.type !== type) {
     throw new Error("Unexpected event type")
@@ -16,13 +16,14 @@ const getInitialContext = () => ({
   word: "",
   lines: [],
   activeLineIndex: 0,
+  completedTileAnimations: [],
   missedLetters: [],
   hitLetters: [],
   isWon: false,
 })
 
 const getRandomWord = () => {
-  const index = Math.floor(Math.random() * 1000)
+  const index = Math.floor(Math.random() * 2309)
   const selectedWord = words.list[index]
   if (selectedWord) {
     return selectedWord
@@ -39,6 +40,7 @@ export const gameMachine = createMachine(
         word: string
         lines: Letter[][]
         activeLineIndex: number
+        completedTileAnimations: number[]
         missedLetters: LetterValue[]
         hitLetters: LetterValue[]
         isWon: boolean
@@ -54,6 +56,8 @@ export const gameMachine = createMachine(
           }
         | { type: "REMOVE_LETTER" }
         | { type: "SUBMIT" }
+        | { type: "INVALID_SUBMISSION_ANIMATION_COMPLETE" }
+        | { type: "TILE_ANIMATION_COMPLETE"; column: number }
         | { type: "RESTART" },
     },
     context: getInitialContext(),
@@ -69,28 +73,61 @@ export const gameMachine = createMachine(
       },
       ingame: {
         tags: "ingame",
-        always: [
-          {
-            target: "gameOver.success",
-            guard: "isWon",
+        initial: "playing",
+        states: {
+          playing: {
+            always: [
+              {
+                target: "#gameOverSuccess",
+                guard: "isWon",
+              },
+              {
+                target: "#gameOverFailure",
+                guard: "isGameOver",
+              },
+            ],
+            on: {
+              ADD_LETTER: {
+                guard: "hasRoom",
+                actions: "addLetter",
+              },
+              REMOVE_LETTER: {
+                guard: "hasLetters",
+                actions: "removeLetter",
+              },
+              SUBMIT: [
+                {
+                  guard: "isValidEntry",
+                  target: "revealing",
+                  actions: "checkLine",
+                },
+                {
+                  target: "shaking",
+                },
+              ],
+            },
           },
-          {
-            target: "gameOver.failure",
-            guard: "isGameOver",
+          shaking: {
+            on: {
+              INVALID_SUBMISSION_ANIMATION_COMPLETE: {
+                target: "playing",
+              },
+            },
           },
-        ],
-        on: {
-          ADD_LETTER: {
-            guard: "hasRoom",
-            actions: "addLetter",
-          },
-          REMOVE_LETTER: {
-            guard: "hasLetters",
-            actions: "removeLetter",
-          },
-          SUBMIT: {
-            guard: "isValidEntry",
-            actions: ["checkLine", "addNewLine"],
+          revealing: {
+            on: {
+              TILE_ANIMATION_COMPLETE: [
+                {
+                  guard: "isLastTileAnimation",
+                  target: "playing",
+                  actions: ["recordTileAnimation", "addNewLine"],
+                },
+                {
+                  guard: "isNewTileAnimation",
+                  actions: "recordTileAnimation",
+                },
+              ],
+            },
           },
         },
       },
@@ -98,9 +135,11 @@ export const gameMachine = createMachine(
         initial: "success",
         states: {
           success: {
+            id: "gameOverSuccess",
             tags: "success",
           },
           failure: {
+            id: "gameOverFailure",
             tags: "failure",
           },
         },
@@ -141,6 +180,7 @@ export const gameMachine = createMachine(
       }),
       checkLine: assign(({ context }) => {
         const newContext = structuredClone(context)
+        newContext.completedTileAnimations = []
         newContext.lines[newContext.activeLineIndex].forEach(
           (letter, index) => {
             const value = letter.value
@@ -165,9 +205,18 @@ export const gameMachine = createMachine(
             ) {
               newContext.isWon = true
             }
-          }
+          },
         )
         return newContext
+      }),
+      recordTileAnimation: assign(({ context, event }) => {
+        assertEvent(event, "TILE_ANIMATION_COMPLETE")
+        return {
+          completedTileAnimations: [
+            ...context.completedTileAnimations,
+            event.column,
+          ],
+        }
       }),
       addNewLine: assign({
         lines: ({ context }) => {
@@ -176,6 +225,7 @@ export const gameMachine = createMachine(
           return updatedLines
         },
         activeLineIndex: ({ context }) => context.activeLineIndex + 1,
+        completedTileAnimations: () => [],
       }),
       restartGame: assign(getInitialContext()),
     },
@@ -187,8 +237,25 @@ export const gameMachine = createMachine(
       isWon: ({ context: { isWon } }) => isWon,
       isGameOver: ({ context: { activeLineIndex } }) =>
         activeLineIndex === MAX_STEPS,
-      isValidEntry: ({ context: { lines, activeLineIndex, word } }) =>
-        lines[activeLineIndex].length === word.length,
+      isValidEntry: ({ context: { lines, activeLineIndex, word } }) => {
+        const line = lines[activeLineIndex]
+        return (
+          line.length === word.length &&
+          words.list.includes(
+            line
+              .map((letter) => letter.value)
+              .join("")
+              .toLowerCase(),
+          )
+        )
+      },
+      isNewTileAnimation: ({ context, event }) =>
+        event.type === "TILE_ANIMATION_COMPLETE" &&
+        !context.completedTileAnimations.includes(event.column),
+      isLastTileAnimation: ({ context, event }) =>
+        event.type === "TILE_ANIMATION_COMPLETE" &&
+        !context.completedTileAnimations.includes(event.column) &&
+        context.completedTileAnimations.length + 1 >= context.word.length,
     },
-  }
+  },
 )

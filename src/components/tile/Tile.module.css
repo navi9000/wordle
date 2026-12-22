@@ -1,22 +1,58 @@
 .tile {
+  --tile-result-background: transparent;
+  --tile-result-color: var(--primary-light);
   height: 3rem;
   width: 3rem;
-  border: 1px solid grey;
+  border: 1px solid var(--primary-light);
   display: flex;
   font-size: 1.5rem;
   font-weight: 700;
-  color: black;
+  color: var(--primary-light);
   justify-content: center;
   align-items: center;
-  font-family: Arial, sans-serif;
 }
 
 .tile_misplaced {
-  background: darkorange;
-  color: white;
+  --tile-result-background: var(--warning);
+  --tile-result-color: var(--primary);
+  background-color: var(--tile-result-background);
+  color: var(--tile-result-color);
 }
 
 .tile_correct {
-  background: green;
-  color: white;
+  --tile-result-background: var(--success);
+  --tile-result-color: var(--primary);
+  background-color: var(--tile-result-background);
+  color: var(--tile-result-color);
+}
+
+.tile_flipping {
+  animation: tileFlip 500ms ease-in-out both;
+}
+
+@keyframes tileFlip {
+  0% {
+    transform: perspective(400px) rotateX(0);
+    background-color: transparent;
+    color: var(--primary-light);
+  }
+
+  50% {
+    transform: perspective(400px) rotateX(90deg);
+    background-color: var(--tile-result-background);
+    color: var(--tile-result-color);
+  }
+
+  100% {
+    transform: perspective(400px) rotateX(0);
+    background-color: var(--tile-result-background);
+    color: var(--tile-result-color);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile_flipping {
+    animation-duration: 1ms;
+    animation-delay: 0ms !important;
+  }
 }

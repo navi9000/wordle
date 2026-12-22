@@ -3,3 +3,31 @@
   flex-wrap: nowrap;
   gap: 0.25rem;
 }
+
+.row_shaking {
+  animation: rowShake 400ms ease-in-out;
+}
+
+@keyframes rowShake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  20%,
+  60% {
+    transform: translateX(-5px);
+  }
+
+  40%,
+  80% {
+    transform: translateX(5px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .row_shaking {
+    animation-duration: 1ms;
+    animation-delay: 0ms;
+  }
+}

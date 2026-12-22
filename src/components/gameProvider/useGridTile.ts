@@ -7,7 +7,7 @@ type Props = {
 }
 
 export default function useGridTile({ row, column }: Props) {
-  const [snapshot] = useGame()
+  const [snapshot, send] = useGame()
 
   const line = useMemo(() => {
     try {
@@ -15,7 +15,7 @@ export default function useGridTile({ row, column }: Props) {
     } catch {
       return null
     }
-  }, [snapshot.context.lines])
+  }, [snapshot.context.lines, row, column])
 
   const result = useMemo(
     () => ({
@@ -24,8 +24,13 @@ export default function useGridTile({ row, column }: Props) {
           ? line.type
           : undefined,
       letter: line?.value,
+      isFlipping:
+        snapshot.matches("ingame.revealing") &&
+        row === snapshot.context.activeLineIndex,
+      sendComplete: () =>
+        send({ type: "TILE_ANIMATION_COMPLETE", column }),
     }),
-    [line]
+    [column, line, row, send, snapshot],
   )
 
   return result

@@ -10,7 +10,7 @@ export default function useGameView() {
       isInGame: snapshot.hasTag("ingame"),
       isGameEnd: snapshot.hasTag("success") || snapshot.hasTag("failure"),
     }),
-    [snapshot.tags]
+    [snapshot],
   )
 
   return result
