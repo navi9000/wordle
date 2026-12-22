@@ -7,7 +7,7 @@ import useKeyboardKey from "../gameProvider/useKeyboardKey"
 export const Key: FC<{
   callback?: () => void
   type: KeyboardKeyProps["type"]
-  disabled: boolean
+  disabled?: boolean
   children: ReactNode
 }> = (props) => {
   return (
