@@ -5,6 +5,7 @@ import { MdOutlineKeyboardBackspace } from "react-icons/md"
 import cn from "classnames"
 import styles from "./Key.module.css"
 import useGame from "../gameProvider/useGame"
+import { exhaustiveCheck } from "../../utils/guards"
 
 interface LetterProps {
   letter: LetterValue
@@ -30,8 +31,7 @@ export const Key: FC<Props & { callback?: () => void }> = (props) => {
       case "backspace":
         return <MdOutlineKeyboardBackspace />
       default:
-        const _exhaustiveCheck: never = props
-        console.warn({ _exhaustiveCheck })
+        exhaustiveCheck(props)
     }
   })()
   return (

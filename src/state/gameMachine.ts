@@ -56,6 +56,7 @@ export const gameMachine = createMachine(
           }
         | { type: "REMOVE_LETTER" }
         | { type: "SUBMIT" }
+        | { type: "INVALID_SUBMISSION_ANIMATION_COMPLETE" }
         | { type: "TILE_ANIMATION_COMPLETE"; column: number }
         | { type: "RESTART" },
     },
@@ -94,10 +95,22 @@ export const gameMachine = createMachine(
                 guard: "hasLetters",
                 actions: "removeLetter",
               },
-              SUBMIT: {
-                guard: "isValidEntry",
-                target: "revealing",
-                actions: "checkLine",
+              SUBMIT: [
+                {
+                  guard: "isValidEntry",
+                  target: "revealing",
+                  actions: "checkLine",
+                },
+                {
+                  target: "shaking",
+                },
+              ],
+            },
+          },
+          shaking: {
+            on: {
+              INVALID_SUBMISSION_ANIMATION_COMPLETE: {
+                target: "playing",
               },
             },
           },
@@ -224,8 +237,18 @@ export const gameMachine = createMachine(
       isWon: ({ context: { isWon } }) => isWon,
       isGameOver: ({ context: { activeLineIndex } }) =>
         activeLineIndex === MAX_STEPS,
-      isValidEntry: ({ context: { lines, activeLineIndex, word } }) =>
-        lines[activeLineIndex].length === word.length,
+      isValidEntry: ({ context: { lines, activeLineIndex, word } }) => {
+        const line = lines[activeLineIndex]
+        return (
+          line.length === word.length &&
+          words.list.includes(
+            line
+              .map((letter) => letter.value)
+              .join("")
+              .toLowerCase(),
+          )
+        )
+      },
       isNewTileAnimation: ({ context, event }) =>
         event.type === "TILE_ANIMATION_COMPLETE" &&
         !context.completedTileAnimations.includes(event.column),
