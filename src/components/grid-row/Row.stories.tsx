@@ -1,4 +1,4 @@
-import { GameProvider } from "../gameProvider/GameProvider"
+import { GameProvider } from "../../shared/game/GameProvider"
 import Row from "./Row"
 import type { Meta, StoryObj } from "@storybook/react"
 

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react"
 import { Keyboard } from "./Keyboard"
-import { GameProvider } from "../gameProvider/GameProvider"
+import { GameProvider } from "../../shared/game/GameProvider"
 
 const KeyboardStory = {
   title: "Game/Keyboard",

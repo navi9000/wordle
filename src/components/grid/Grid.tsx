@@ -1,8 +1,8 @@
 import type { FC } from "react"
 import { MAX_STEPS } from "../../config/constants"
-import Row from "./Row"
+import Row from "../grid-row/Row"
 import styles from "./Grid.module.css"
-import useGrid from "../gameProvider/useGrid"
+import useGrid from "./useGrid"
 
 const Grid: FC = () => {
   const { rowLength } = useGrid()

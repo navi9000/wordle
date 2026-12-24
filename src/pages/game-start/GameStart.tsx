@@ -1,5 +1,5 @@
-import useGameStart from "../gameProvider/useGameStart"
-import ControlButton from "./ControlButton"
+import ControlButton from "../../components/control-button/ControlButton"
+import useGameStart from "./useGameStart"
 
 const GameStart = () => {
   const { start } = useGameStart()

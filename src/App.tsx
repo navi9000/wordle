@@ -1,7 +1,7 @@
 import "./App.css"
 
-import { GameProvider } from "./components/gameProvider/GameProvider"
-import GameView from "./components/gameView/GameView"
+import { GameProvider } from "./shared/game/GameProvider"
+import GameView from "./shared/screens/GameView"
 
 function App() {
   return (

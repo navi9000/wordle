@@ -1,6 +1,6 @@
 import { type PropsWithChildren } from "react"
 import { useMachine } from "@xstate/react"
-import { gameMachine } from "../../state/gameMachine"
+import { gameMachine } from "./gameMachine"
 import { MachineContext } from "./MachineContext"
 
 export const GameProvider = ({ children }: PropsWithChildren) => {
