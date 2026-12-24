@@ -1,7 +1,8 @@
 import { FC, PropsWithChildren } from "react"
 import cn from "classnames"
 import styles from "./Tile.module.css"
-import useGridTile from "../gameProvider/useGridTile"
+import useGridTile from "./useGridTile"
+// import useGridTile from "../../state/useGridTile"
 
 type Props = {
   variant?: "default" | "misplaced" | "correct"

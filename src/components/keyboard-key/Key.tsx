@@ -2,7 +2,7 @@ import { FC, ReactNode } from "react"
 import { KeyboardKeyProps } from "../../types"
 import cn from "classnames"
 import styles from "./Key.module.css"
-import useKeyboardKey from "../gameProvider/useKeyboardKey"
+import useKeyboardKey from "./useKeyboardKey"
 
 export const Key: FC<{
   callback?: () => void

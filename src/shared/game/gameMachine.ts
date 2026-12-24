@@ -1,7 +1,9 @@
 import { EventObject, createMachine, assign } from "xstate"
-import { LetterValue, type Letter } from "../types"
-import { MAX_STEPS } from "../config/constants"
+import { LetterValue, type Letter } from "../../types"
+import { MAX_STEPS } from "../../config/constants"
 import words from "./words.json"
+
+const WORD_LIST_COUNT = words.list.length
 
 function assertEvent<TEvent extends EventObject, Type extends TEvent["type"]>(
   ev: TEvent,
@@ -23,7 +25,7 @@ const getInitialContext = () => ({
 })
 
 const getRandomWord = () => {
-  const index = Math.floor(Math.random() * 2309)
+  const index = Math.floor(Math.random() * WORD_LIST_COUNT)
   const selectedWord = words.list[index]
   if (selectedWord) {
     return selectedWord

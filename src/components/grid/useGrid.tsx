@@ -1,5 +1,5 @@
 import { useMemo } from "react"
-import useGame from "./useGame"
+import useGame from "../../shared/game/useGame"
 
 export default function useGrid() {
   const [{ context }] = useGame()

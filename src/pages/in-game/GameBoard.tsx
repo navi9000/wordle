@@ -1,5 +1,5 @@
-import Grid from "../grid/Grid"
-import { Keyboard } from "../keyboard/Keyboard"
+import Grid from "../../components/grid/Grid"
+import { Keyboard } from "../../components/keyboard/Keyboard"
 import styles from "./GameBoard.module.css"
 
 const GameBoard = () => {

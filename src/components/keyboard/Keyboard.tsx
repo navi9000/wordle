@@ -1,4 +1,4 @@
-import Key from "./Key"
+import Key from "../keyboard-key/Key"
 import styles from "./Keyboard.module.css"
 
 export const Keyboard = () => {

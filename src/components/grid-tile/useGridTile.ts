@@ -1,5 +1,5 @@
 import { useMemo } from "react"
-import useGame from "./useGame"
+import useGame from "../../shared/game/useGame"
 
 type Props = {
   row: number
@@ -27,8 +27,7 @@ export default function useGridTile({ row, column }: Props) {
       isFlipping:
         snapshot.matches("ingame.revealing") &&
         row === snapshot.context.activeLineIndex,
-      sendComplete: () =>
-        send({ type: "TILE_ANIMATION_COMPLETE", column }),
+      sendComplete: () => send({ type: "TILE_ANIMATION_COMPLETE", column }),
     }),
     [column, line, row, send, snapshot],
   )

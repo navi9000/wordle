@@ -1,9 +1,9 @@
 import { FC } from "react"
-import type { KeyboardKeyProps } from "../../types"
-import { exhaustiveCheck } from "../../utils/guards"
-import useGame from "./useGame"
 import { AiOutlineEnter } from "react-icons/ai"
 import { MdOutlineKeyboardBackspace } from "react-icons/md"
+import { KeyboardKeyProps } from "../../types"
+import useGame from "../../shared/game/useGame"
+import { exhaustiveCheck } from "../../utils/guards"
 
 export default function useKeyboardKey({ type, letter }: KeyboardKeyProps) {
   const [{ context }, send] = useGame()

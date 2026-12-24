@@ -1,5 +1,5 @@
 import { AnimationEventHandler } from "react"
-import useGame from "./useGame"
+import useGame from "../../shared/game/useGame"
 
 export default function useGridRow({ row }: { row: number }) {
   const [snapshot, send] = useGame()

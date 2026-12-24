@@ -1,8 +1,8 @@
 import { FC } from "react"
 import cn from "classnames"
-import Tile from "../tile/Tile"
+import Tile from "../grid-tile/Tile"
 import styles from "./Row.module.css"
-import useGridRow from "../gameProvider/useGridRow"
+import useGridRow from "./useGridRow"
 
 type Props = {
   length?: number
