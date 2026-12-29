@@ -7,5 +7,6 @@ export default function useGameView() {
     isGameStart: snapshot.hasTag("idle"),
     isInGame: snapshot.hasTag("ingame"),
     isGameEnd: snapshot.hasTag("success") || snapshot.hasTag("failure"),
+    isWordsExhausted: snapshot.hasTag("exhausted"),
   }
 }
