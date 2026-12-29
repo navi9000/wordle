@@ -2,8 +2,7 @@ import { EventObject, createMachine, assign } from "xstate"
 import { LetterValue, type Letter } from "../../types"
 import { MAX_STEPS } from "../../config/constants"
 import words from "./words.json"
-
-const WORD_LIST_COUNT = words.list.length
+import { clearUsedWords, getNextWord, hasAvailableWord } from "./wordHistory"
 
 function assertEvent<TEvent extends EventObject, Type extends TEvent["type"]>(
   ev: TEvent,
@@ -25,12 +24,7 @@ const getInitialContext = () => ({
 })
 
 const getRandomWord = () => {
-  const index = Math.floor(Math.random() * WORD_LIST_COUNT)
-  const selectedWord = words.list[index]
-  if (selectedWord) {
-    return selectedWord
-  }
-  return getRandomWord()
+  return getNextWord(words.list)
 }
 
 export const gameMachine = createMachine(
@@ -47,7 +41,7 @@ export const gameMachine = createMachine(
         hitLetters: LetterValue[]
         isWon: boolean
       },
-      tags: {} as "idle" | "ingame" | "success" | "failure",
+      tags: {} as "idle" | "ingame" | "success" | "failure" | "exhausted",
       events: {} as
         | {
             type: "START"
@@ -60,17 +54,24 @@ export const gameMachine = createMachine(
         | { type: "SUBMIT" }
         | { type: "INVALID_SUBMISSION_ANIMATION_COMPLETE" }
         | { type: "TILE_ANIMATION_COMPLETE"; column: number }
-        | { type: "RESTART" },
+        | { type: "RESTART" }
+        | { type: "RESET_WORDS" },
     },
     context: getInitialContext(),
     states: {
       idle: {
         tags: "idle",
         on: {
-          START: {
-            target: "ingame",
-            actions: "setUpGame",
-          },
+          START: [
+            {
+              target: "ingame",
+              actions: "setUpGame",
+              guard: "hasAvailableWord",
+            },
+            {
+              target: "exhausted",
+            },
+          ],
         },
       },
       ingame: {
@@ -152,6 +153,15 @@ export const gameMachine = createMachine(
           },
         },
       },
+      exhausted: {
+        tags: "exhausted",
+        on: {
+          RESET_WORDS: {
+            target: "idle",
+            actions: "resetWords",
+          },
+        },
+      },
     },
   },
   {
@@ -230,6 +240,7 @@ export const gameMachine = createMachine(
         completedTileAnimations: () => [],
       }),
       restartGame: assign(getInitialContext()),
+      resetWords: () => clearUsedWords(),
     },
     guards: {
       hasRoom: ({ context: { lines, activeLineIndex, word } }) =>
@@ -251,6 +262,7 @@ export const gameMachine = createMachine(
           )
         )
       },
+      hasAvailableWord: () => hasAvailableWord(words.list),
       isNewTileAnimation: ({ context, event }) =>
         event.type === "TILE_ANIMATION_COMPLETE" &&
         !context.completedTileAnimations.includes(event.column),
